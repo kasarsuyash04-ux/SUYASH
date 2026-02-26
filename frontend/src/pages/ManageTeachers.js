@@ -125,6 +125,7 @@ export default function ManageTeachers() {
         <DialogContent data-testid="teacher-dialog">
           <DialogHeader>
             <DialogTitle className="font-chivo">{editing ? "Edit Teacher" : "Add Teacher"}</DialogTitle>
+            <DialogDescription>Fill in the teacher details below.</DialogDescription>
           </DialogHeader>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
