@@ -206,6 +206,7 @@ export default function Results() {
             <DialogTitle className="font-chivo">
               {selectedStudent?.student_name} - Detailed Result
             </DialogTitle>
+            <DialogDescription>Subject-wise breakdown of marks, grades, and GPA.</DialogDescription>
           </DialogHeader>
           {selectedStudent && (
             <div className="space-y-4">
