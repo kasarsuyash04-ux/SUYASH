@@ -110,7 +110,7 @@ export const Sidebar = () => {
 
   return (
     <>
-      <div className="md:hidden fixed top-0 left-0 right-0 z-50 h-14 border-b bg-background/95 backdrop-blur-sm flex items-center px-4">
+      <div className="md:hidden fixed top-0 left-0 right-0 z-50 h-14 border-b bg-background/95 backdrop-blur-sm flex items-center px-4 pointer-events-auto">
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon" data-testid="mobile-menu-btn" aria-label="Open menu">
