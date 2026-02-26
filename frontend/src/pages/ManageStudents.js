@@ -133,6 +133,7 @@ export default function ManageStudents() {
         <DialogContent data-testid="student-dialog">
           <DialogHeader>
             <DialogTitle className="font-chivo">{editing ? "Edit Student" : "Add Student"}</DialogTitle>
+            <DialogDescription>Fill in the student details below.</DialogDescription>
           </DialogHeader>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
