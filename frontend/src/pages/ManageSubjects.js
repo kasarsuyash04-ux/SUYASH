@@ -113,6 +113,7 @@ export default function ManageSubjects() {
         <DialogContent data-testid="subject-dialog">
           <DialogHeader>
             <DialogTitle className="font-chivo">{editing ? "Edit Subject" : "Add Subject"}</DialogTitle>
+            <DialogDescription>Enter the subject name.</DialogDescription>
           </DialogHeader>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
