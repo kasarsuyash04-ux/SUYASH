@@ -1,53 +1,74 @@
-import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
+import { ThemeProvider } from "next-themes";
+import { AuthProvider, useAuth } from "@/contexts/AuthContext";
+import { Toaster } from "@/components/ui/sonner";
+import { Sidebar } from "@/components/Sidebar";
+import LoginPage from "@/pages/LoginPage";
+import AdminDashboard from "@/pages/AdminDashboard";
+import TeacherDashboard from "@/pages/TeacherDashboard";
+import StudentDashboard from "@/pages/StudentDashboard";
+import ManageStudents from "@/pages/ManageStudents";
+import ManageTeachers from "@/pages/ManageTeachers";
+import ManageSubjects from "@/pages/ManageSubjects";
+import AddMarks from "@/pages/AddMarks";
+import Results from "@/pages/Results";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+function ProtectedRoute({ allowedRoles, children }) {
+  const { user } = useAuth();
+  if (allowedRoles && !allowedRoles.includes(user?.role)) {
+    return <Navigate to="/" replace />;
+  }
+  return children;
+}
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+function DashboardPage() {
+  const { user } = useAuth();
+  if (user?.role === "admin") return <AdminDashboard />;
+  if (user?.role === "teacher") return <TeacherDashboard />;
+  return <StudentDashboard />;
+}
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
+function AuthenticatedLayout() {
+  const { user, loading } = useAuth();
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center" data-testid="loading-screen">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
+      </div>
+    );
+  }
+  if (!user) return <Navigate to="/login" replace />;
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
+    <div className="flex min-h-screen">
+      <Sidebar />
+      <main className="flex-1 overflow-auto mt-14 md:mt-0">
+        <Outlet />
+      </main>
     </div>
   );
-};
+}
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+      <AuthProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/login" element={<LoginPage />} />
+            <Route element={<AuthenticatedLayout />}>
+              <Route path="/" element={<DashboardPage />} />
+              <Route path="/students" element={<ProtectedRoute allowedRoles={["admin"]}><ManageStudents /></ProtectedRoute>} />
+              <Route path="/teachers" element={<ProtectedRoute allowedRoles={["admin"]}><ManageTeachers /></ProtectedRoute>} />
+              <Route path="/subjects" element={<ProtectedRoute allowedRoles={["admin"]}><ManageSubjects /></ProtectedRoute>} />
+              <Route path="/marks" element={<ProtectedRoute allowedRoles={["admin", "teacher"]}><AddMarks /></ProtectedRoute>} />
+              <Route path="/results" element={<Results />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+        <Toaster position="top-right" richColors />
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 
