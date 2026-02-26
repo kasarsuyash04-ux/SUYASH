@@ -1,0 +1,178 @@
+{
+  "identity": {
+    "persona": "E1: The Anti-AI Designer",
+    "mission": "Create a Student Grading System that feels like a high-end FinTech instrument, not a dusty classic register. Precision, clarity, and authority.",
+    "principles": [
+      "Fusion over Imitation: Academic rigour meets FinTech precision.",
+      "Emotion First: The relief of clarity. Grades invoke anxiety; the UI must invoke calm control.",
+      "Content is King: Data is the hero. Grades and Stats take center stage with high legibility.",
+      "Zoom In: Focus on the single grade entry or the single student profile.",
+      "Negative Space: Use whitespace to de-escalate the density of data."
+    ]
+  },
+  "typography": {
+    "fonts": {
+      "headings": {
+        "family": "Chivo",
+        "weights": ["900", "700"],
+        "usage": "All Page Titles, Section Headers, Stat Numbers",
+        "cdn": "https://fonts.googleapis.com/css2?family=Chivo:wght@700;900&display=swap"
+      },
+      "body": {
+        "family": "Manrope",
+        "weights": ["400", "500", "600"],
+        "usage": "Table data, labels, buttons, paragraphs",
+        "cdn": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap"
+      }
+    },
+    "rules": {
+      "headings": "tracking-tight leading-none text-slate-900 dark:text-white",
+      "overline": "uppercase tracking-[0.2em] text-xs font-bold text-slate-500",
+      "numbers": "font-chivo tracking-tighter tabular-nums"
+    }
+  },
+  "colors": {
+    "theme_strategy": "The Performance Pro (Academic Variant)",
+    "light": {
+      "background": "210 40% 98%",
+      "foreground": "222 47% 11%",
+      "card": "0 0% 100%",
+      "card_foreground": "222 47% 11%",
+      "popover": "0 0% 100%",
+      "popover_foreground": "222 47% 11%",
+      "primary": "243 75% 59%",
+      "primary_foreground": "210 40% 98%",
+      "secondary": "210 40% 96.1%",
+      "secondary_foreground": "222 47% 11%",
+      "muted": "210 40% 96.1%",
+      "muted_foreground": "215 16% 47%",
+      "accent": "210 40% 96.1%",
+      "accent_foreground": "222 47% 11%",
+      "destructive": "0 84.2% 60.2%",
+      "destructive_foreground": "210 40% 98%",
+      "border": "214 32% 91%",
+      "input": "214 32% 91%",
+      "ring": "243 75% 59%",
+      "radius": "0.5rem"
+    },
+    "dark": {
+      "background": "222 47% 11%",
+      "foreground": "210 40% 98%",
+      "card": "217 33% 17%",
+      "card_foreground": "210 40% 98%",
+      "popover": "222 47% 11%",
+      "popover_foreground": "210 40% 98%",
+      "primary": "243 75% 59%",
+      "primary_foreground": "222 47% 11%",
+      "secondary": "217 19% 27%",
+      "secondary_foreground": "210 40% 98%",
+      "muted": "217 19% 27%",
+      "muted_foreground": "215 20% 65%",
+      "accent": "217 19% 27%",
+      "accent_foreground": "210 40% 98%",
+      "destructive": "0 62.8% 30.6%",
+      "destructive_foreground": "210 40% 98%",
+      "border": "217 19% 27%",
+      "input": "217 19% 27%",
+      "ring": "243 75% 59%"
+    },
+    "usage_rules": [
+      "NEVER use gradients for backgrounds. Use solid colors with noise/grain texture if needed.",
+      "Borders in light mode should be subtle (slate-200). Borders in dark mode should be distinct (slate-800).",
+      "Primary color (Indigo) is ONLY for main actions (Submit, Login) and Active States. Do not overuse."
+    ]
+  },
+  "layout_strategies": {
+    "dashboard_grid": {
+      "type": "Bento Grid (Mode A)",
+      "wrapper_class": "grid grid-cols-1 md:grid-cols-12 gap-6 p-6 md:p-8",
+      "items": {
+        "hero_stat": "col-span-full md:col-span-8 row-span-2 bg-primary text-primary-foreground p-8 rounded-xl",
+        "quick_action": "col-span-6 md:col-span-4 row-span-1 bg-card border p-6 rounded-xl",
+        "list_container": "col-span-full md:col-span-4 row-span-2 bg-card border p-6 rounded-xl overflow-hidden"
+      }
+    },
+    "data_table_view": {
+      "type": "High Density (Mode B)",
+      "wrapper_class": "w-full border rounded-lg overflow-hidden bg-card",
+      "header_style": "bg-muted/50 text-muted-foreground uppercase text-xs font-bold tracking-wider border-b",
+      "row_style": "border-b last:border-0 hover:bg-muted/50 transition-colors"
+    },
+    "form_layout": {
+      "type": "Single Column Focus",
+      "wrapper_class": "max-w-2xl mx-auto space-y-8 p-8 bg-card border rounded-xl shadow-sm"
+    }
+  },
+  "visual_enhancers": {
+    "surfaces": [
+      {
+        "name": "Dashboard Card",
+        "style": "bg-card border border-border shadow-sm hover:shadow-md transition-all duration-300"
+      },
+      {
+        "name": "Active Nav Item",
+        "style": "bg-primary/10 text-primary font-medium rounded-md"
+      }
+    ],
+    "textures": {
+      "noise": "Add a subtle noise texture to the dark mode background to prevent banding and add tactility."
+    },
+    "micro_interactions": {
+      "hover_lift": "hover:-translate-y-1 transition-transform duration-200",
+      "button_press": "active:scale-95 transition-transform duration-100"
+    }
+  },
+  "components": {
+    "shadcn_overrides": {
+      "Button": "rounded-md font-medium tracking-wide shadow-none hover:shadow-sm",
+      "Card": "rounded-xl border-border shadow-sm",
+      "Input": "bg-background border-input focus:ring-2 focus:ring-primary/20",
+      "Table": "text-sm",
+      "Badge": "rounded-full px-3 py-0.5 font-semibold"
+    },
+    "custom_components": [
+      {
+        "name": "StatCard",
+        "description": "A card displaying a single key metric with a trend indicator.",
+        "structure": "Label (sm, muted) -> Value (4xl, Chivo) -> Trend (sm, green/red)",
+        "style": "p-6 bg-card border rounded-xl"
+      },
+      {
+        "name": "GradeInput",
+        "description": "An inline input for entering grades rapidly.",
+        "structure": "Input field that auto-saves on blur.",
+        "style": "w-16 text-center font-mono border-transparent hover:border-input focus:border-primary bg-transparent"
+      }
+    ]
+  },
+  "images": {
+    "placeholders": {
+      "student_avatars": [
+        "https://images.unsplash.com/photo-1758270705641-acf09b68a91f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHw0fHxzdHVkZW50JTIwcG9ydHJhaXQlMjBkaXZlcnNlfGVufDB8fHx8MTc3MjEyNjQ5NHww&ixlib=rb-4.1.0&q=85",
+        "https://images.unsplash.com/photo-1758613171176-ea64579c2dcf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwzfHxzdHVkZW50JTIwcG9ydHJhaXQlMjBkaXZlcnNlfGVufDB8fHx8MTc3MjEyNjQ5NHww&ixlib=rb-4.1.0&q=85",
+        "https://images.unsplash.com/photo-1543689604-6fe8dbcd1f59?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwxfHxzdHVkZW50JTIwcG9ydHJhaXQlMjBkaXZlcnNlfGVufDB8fHx8MTc3MjEyNjQ5NHww&ixlib=rb-4.1.0&q=85",
+        "https://images.pexels.com/photos/6209799/pexels-photo-6209799.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      ],
+      "teacher_avatars": [
+        "https://images.unsplash.com/photo-1758685845906-6f705cde4fb7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwzfHx0ZWFjaGVyJTIwcHJvZmVzc2lvbmFsJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzcyMTI2NDk1fDA&ixlib=rb-4.1.0&q=85",
+        "https://images.unsplash.com/photo-1758685734511-4f49ce9a382b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwyfHx0ZWFjaGVyJTIwcHJvZmVzc2lvbmFsJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzcyMTI2NDk1fDA&ixlib=rb-4.1.0&q=85"
+      ],
+      "hero_bg": "https://images.pexels.com/photos/8617834/pexels-photo-8617834.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    }
+  },
+  "accessibility": {
+    "contrast_check": "Ensure all text meets APCA standards. Light gray text on white background is FORBIDDEN.",
+    "focus_states": "All interactive elements must have a visible ring-2 ring-primary focus state.",
+    "aria_labels": "All icon-only buttons (like delete/edit) MUST have aria-label."
+  },
+  "universal_guidelines": {
+    "general": [
+      "Avoid 'AI Slop' aesthetics: No generic centered layouts, no gradient text.",
+      "Use 'sonner' for toasts.",
+      "Components must use named exports.",
+      "Pages must use default exports."
+    ],
+    "dark_mode": "Implement via 'class' strategy in Tailwind. All colors must have dark: variant.",
+    "mobile": "All layouts must be single column on mobile (grid-cols-1). Images max-h-[80vh]."
+  }
+}
