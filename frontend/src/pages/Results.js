@@ -119,7 +119,7 @@ export default function Results() {
     doc.text(`Rank: #${r.rank}`, 120, 34);
     doc.text(`Percentage: ${r.percentage}%`, 120, 42);
     doc.text(`CGPA: ${r.cgpa}  |  Grade: ${r.grade}`, 120, 50);
-    doc.autoTable({
+    autoTable(doc, {
       startY: 60,
       head: [["Subject", "Marks", "Grade", "GPA"]],
       body: r.subject_marks.map((m) => [m.subject_name, m.marks, m.grade, m.gpa]),
