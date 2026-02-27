@@ -77,7 +77,7 @@ export default function Results() {
     doc.text("Student Results Report", 14, 22);
     doc.setFontSize(10);
     doc.text(`Generated: ${new Date().toLocaleDateString()}  |  Total Students: ${filtered.length}`, 14, 30);
-    doc.autoTable({
+    autoTable(doc, {
       startY: 36,
       head: [["Rank", "Name", "Class", "Subjects", "Percentage", "Grade", "CGPA"]],
       body: filtered.map((r) => [r.rank, r.student_name, r.class_name || "N/A", r.subject_count, `${r.percentage}%`, r.grade, r.cgpa]),
