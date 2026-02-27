@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import api from "@/lib/api";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { Save, Check } from "lucide-react";
+import { Save, Check, Loader2, SaveAll } from "lucide-react";
 
 function getGrade(marks) {
   if (marks >= 90) return { grade: "A+", gpa: 10 };
@@ -31,14 +31,34 @@ export default function AddMarks() {
   const [existingMarks, setExistingMarks] = useState({});
   const [marksInput, setMarksInput] = useState({});
   const [savingId, setSavingId] = useState(null);
+  const [savingAll, setSavingAll] = useState(false);
+  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    loadInitial();
-  }, []);
+  useEffect(() => { loadInitial(); }, []);
 
-  useEffect(() => {
-    if (selectedSubject) loadExistingMarks();
+  const loadExistingMarks = useCallback(async () => {
+    if (!selectedSubject) return;
+    try {
+      const res = await api.get("/marks", { params: { subject_id: selectedSubject } });
+      const map = {};
+      const inputMap = {};
+      res.data.forEach((m) => {
+        map[m.student_id] = m;
+        inputMap[m.student_id] = String(m.marks);
+      });
+      setExistingMarks(map);
+      setMarksInput((prev) => ({ ...inputMap, ...Object.fromEntries(Object.entries(prev).filter(([k]) => !inputMap[k] && prev[k])) }));
+    } catch (error) {
+      console.error("Failed to load marks", error);
+    }
   }, [selectedSubject]);
+
+  useEffect(() => {
+    if (selectedSubject) {
+      setMarksInput({});
+      loadExistingMarks();
+    }
+  }, [selectedSubject, loadExistingMarks]);
 
   const loadInitial = async () => {
     try {
@@ -50,22 +70,8 @@ export default function AddMarks() {
       setStudents(studentsRes.data);
     } catch (error) {
       toast.error("Failed to load data");
-    }
-  };
-
-  const loadExistingMarks = async () => {
-    try {
-      const res = await api.get("/marks", { params: { subject_id: selectedSubject } });
-      const map = {};
-      const inputMap = {};
-      res.data.forEach((m) => {
-        map[m.student_id] = m;
-        inputMap[m.student_id] = String(m.marks);
-      });
-      setExistingMarks(map);
-      setMarksInput(inputMap);
-    } catch (error) {
-      console.error("Failed to load marks", error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -93,9 +99,53 @@ export default function AddMarks() {
     }
   };
 
+  const handleSaveAll = async () => {
+    const items = [];
+    for (const student of students) {
+      const val = marksInput[student.id];
+      if (!val && val !== "0") continue;
+      const marks = parseFloat(val);
+      if (isNaN(marks) || marks < 0 || marks > 100) continue;
+      items.push({ student_id: student.id, marks });
+    }
+    if (items.length === 0) {
+      toast.error("No valid marks to save");
+      return;
+    }
+    setSavingAll(true);
+    try {
+      const res = await api.post("/marks/bulk", { subject_id: selectedSubject, items });
+      toast.success(`Saved marks for ${res.data.saved} student(s)`);
+      if (res.data.errors?.length > 0) {
+        toast.error(`${res.data.errors.length} error(s) occurred`);
+      }
+      await loadExistingMarks();
+    } catch (error) {
+      toast.error(error.response?.data?.detail || "Failed to save marks");
+    } finally {
+      setSavingAll(false);
+    }
+  };
+
   const handleInputChange = (studentId, value) => {
     setMarksInput((prev) => ({ ...prev, [studentId]: value }));
   };
+
+  const hasUnsavedChanges = students.some((s) => {
+    const val = marksInput[s.id];
+    if (!val && val !== "0") return false;
+    const existing = existingMarks[s.id];
+    if (!existing) return !!val;
+    return String(existing.marks) !== val;
+  });
+
+  if (loading) {
+    return (
+      <div className="p-6 md:p-8 flex items-center justify-center min-h-[60vh]" data-testid="add-marks-loading">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
 
   return (
     <div className="p-6 md:p-8 space-y-6" data-testid="add-marks-page">
@@ -119,15 +169,29 @@ export default function AddMarks() {
               ))}
             </SelectContent>
           </Select>
+          {subjects.length === 0 && (
+            <p className="text-sm text-muted-foreground mt-3">No subjects available. Ask your admin to add subjects first.</p>
+          )}
         </CardContent>
       </Card>
 
       {selectedSubject && (
         <Card data-testid="marks-entry-table">
-          <CardHeader>
+          <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <CardTitle className="text-lg font-chivo">
               Enter Marks - {subjects.find((s) => s.id === selectedSubject)?.name}
             </CardTitle>
+            {students.length > 0 && (
+              <Button
+                onClick={handleSaveAll}
+                disabled={savingAll || !hasUnsavedChanges}
+                data-testid="save-all-marks-btn"
+                className="active:scale-95 transition-transform"
+              >
+                {savingAll ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <SaveAll className="h-4 w-4 mr-2" />}
+                Save All Marks
+              </Button>
+            )}
           </CardHeader>
           <CardContent>
             {students.length > 0 ? (
@@ -169,14 +233,10 @@ export default function AddMarks() {
                           </TableCell>
                           <TableCell className="text-center">
                             {gradeInfo ? (
-                              <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold ${getGradeClass(gradeInfo.grade)}`}>
-                                {gradeInfo.grade}
-                              </span>
+                              <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold ${getGradeClass(gradeInfo.grade)}`}>{gradeInfo.grade}</span>
                             ) : <span className="text-muted-foreground text-sm">--</span>}
                           </TableCell>
-                          <TableCell className="text-center tabular-nums font-medium">
-                            {gradeInfo ? gradeInfo.gpa : "--"}
-                          </TableCell>
+                          <TableCell className="text-center tabular-nums font-medium">{gradeInfo ? gradeInfo.gpa : "--"}</TableCell>
                           <TableCell className="text-center">
                             {hasExisting ? (
                               <Badge variant="secondary" className="text-xs"><Check className="h-3 w-3 mr-1" />Saved</Badge>
