@@ -17,6 +17,7 @@ export default function ManageSubjects() {
   const [name, setName] = useState("");
   const [deleteId, setDeleteId] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => { loadSubjects(); }, []);
 
@@ -26,6 +27,8 @@ export default function ManageSubjects() {
       setSubjects(res.data);
     } catch (error) {
       toast.error("Failed to load subjects");
+    } finally {
+      setLoading(false);
     }
   };
 
