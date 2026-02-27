@@ -22,6 +22,7 @@ export default function ManageTeachers() {
   const [form, setForm] = useState(emptyForm);
   const [deleteId, setDeleteId] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => { loadData(); }, []);
 
@@ -32,6 +33,8 @@ export default function ManageTeachers() {
       setSubjects(subjectsRes.data);
     } catch (error) {
       toast.error("Failed to load data");
+    } finally {
+      setLoading(false);
     }
   };
 
