@@ -56,6 +56,7 @@ function App() {
         <BrowserRouter>
           <Routes>
             <Route path="/login" element={<LoginPage />} />
+            <Route path="/login/:role" element={<LoginPage />} />
             <Route element={<AuthenticatedLayout />}>
               <Route path="/" element={<DashboardPage />} />
               <Route path="/students" element={<ProtectedRoute allowedRoles={["admin"]}><ManageStudents /></ProtectedRoute>} />
