@@ -64,7 +64,7 @@ export default function StudentDashboard() {
     doc.text(`Percentage: ${result.percentage}%`, 120, 42);
     doc.text(`CGPA: ${result.cgpa}`, 120, 50);
     doc.text(`Overall Grade: ${result.grade}`, 120, 58);
-    doc.autoTable({
+    autoTable(doc, {
       startY: 66,
       head: [["Subject", "Marks", "Grade", "GPA"]],
       body: result.subject_marks.map((m) => [m.subject_name, m.marks, m.grade, m.gpa]),
