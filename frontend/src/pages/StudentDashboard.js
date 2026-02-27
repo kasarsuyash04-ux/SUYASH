@@ -9,7 +9,7 @@ import { User, Award, TrendingUp, Trophy, Download, Loader2, Mail, BookOpen } fr
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import { toast } from "sonner";
 import jsPDF from "jspdf";
-import "jspdf-autotable";
+import autoTable from "jspdf-autotable";
 
 const GRADE_COLORS = {
   "A+": "#16a34a", A: "#22c55e", B: "#3b82f6",
