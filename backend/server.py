@@ -65,6 +65,7 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
 class LoginRequest(BaseModel):
     email: str
     password: str
+    role: str = ""
 
 class UserCreate(BaseModel):
     name: str
