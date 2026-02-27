@@ -84,6 +84,7 @@ export default function ManageStudents() {
         <div>
           <p className="text-xs uppercase tracking-[0.2em] font-bold text-muted-foreground">Manage</p>
           <h1 className="font-chivo text-3xl font-bold tracking-tight mt-1">Students</h1>
+          <p className="text-sm text-muted-foreground mt-1">{students.length} student{students.length !== 1 ? "s" : ""} total</p>
         </div>
         <Button onClick={openAdd} data-testid="add-student-btn" className="active:scale-95 transition-transform">
           <Plus className="h-4 w-4 mr-2" /> Add Student
@@ -104,6 +105,11 @@ export default function ManageStudents() {
           </div>
         </CardHeader>
         <CardContent>
+          {loading ? (
+            <div className="flex items-center justify-center py-12">
+              <Loader2 className="h-6 w-6 animate-spin text-primary" />
+            </div>
+          ) : (
           <div className="rounded-lg border overflow-hidden">
             <Table>
               <TableHeader>
