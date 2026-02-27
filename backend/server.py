@@ -315,14 +315,12 @@ async def delete_marks(mark_id: str, user=Depends(get_current_user)):
 # --- Results Routes ---
 @api_router.get("/results")
 async def get_results(user=Depends(get_current_user)):
-    students_query = {"role": "student"}
-    if user["role"] == "student":
-        students_query["id"] = user["id"]
-    students = await db.users.find(students_query, {"_id": 0, "password": 0}).to_list(1000)
+    # Always rank ALL students first for correct rank
+    all_students = await db.users.find({"role": "student"}, {"_id": 0, "password": 0}).to_list(1000)
     subjects = await db.subjects.find({}, {"_id": 0}).to_list(1000)
     subject_map = {s["id"]: s["name"] for s in subjects}
     results = []
-    for student in students:
+    for student in all_students:
         marks = await db.marks.find({"student_id": student["id"]}, {"_id": 0}).to_list(100)
         if not marks:
             continue
@@ -355,9 +353,59 @@ async def get_results(user=Depends(get_current_user)):
             "subject_marks": subject_marks
         })
     results.sort(key=lambda x: x["percentage"], reverse=True)
+    total_ranked = len(results)
     for i, r in enumerate(results):
         r["rank"] = i + 1
+        r["total_ranked"] = total_ranked
+    # Filter to only student's own result AFTER global ranking
+    if user["role"] == "student":
+        results = [r for r in results if r["student_id"] == user["id"]]
     return results
+
+# --- Bulk Marks Save ---
+class BulkMarkItem(BaseModel):
+    student_id: str
+    marks: float
+
+class BulkMarkCreate(BaseModel):
+    subject_id: str
+    items: List[BulkMarkItem]
+
+@api_router.post("/marks/bulk")
+async def save_bulk_marks(data: BulkMarkCreate, user=Depends(get_current_user)):
+    if user["role"] not in ("admin", "teacher"):
+        raise HTTPException(status_code=403, detail="Not authorized")
+    subject = await db.subjects.find_one({"id": data.subject_id})
+    if not subject:
+        raise HTTPException(status_code=404, detail="Subject not found")
+    saved = 0
+    errors = []
+    for item in data.items:
+        if item.marks < 0 or item.marks > 100:
+            errors.append(f"Invalid marks {item.marks} for student {item.student_id}")
+            continue
+        grade, gpa = calculate_grade(item.marks)
+        existing = await db.marks.find_one({"student_id": item.student_id, "subject_id": data.subject_id})
+        if existing:
+            await db.marks.update_one(
+                {"id": existing["id"]},
+                {"$set": {"marks": item.marks, "grade": grade, "gpa": gpa, "updated_at": datetime.now(timezone.utc).isoformat()}}
+            )
+        else:
+            mark = {
+                "id": str(uuid.uuid4()),
+                "student_id": item.student_id,
+                "subject_id": data.subject_id,
+                "marks": item.marks,
+                "grade": grade,
+                "gpa": gpa,
+                "teacher_id": user["id"],
+                "created_at": datetime.now(timezone.utc).isoformat(),
+                "updated_at": datetime.now(timezone.utc).isoformat()
+            }
+            await db.marks.insert_one(mark)
+        saved += 1
+    return {"saved": saved, "errors": errors}
 
 @api_router.get("/results/{student_id}")
 async def get_student_result(student_id: str, user=Depends(get_current_user)):
