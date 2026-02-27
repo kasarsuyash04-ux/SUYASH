@@ -143,6 +143,7 @@ export default function ManageStudents() {
               </TableBody>
             </Table>
           </div>
+          )}
         </CardContent>
       </Card>
 
