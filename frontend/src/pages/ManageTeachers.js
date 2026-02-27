@@ -88,6 +88,11 @@ export default function ManageTeachers() {
 
       <Card>
         <CardContent className="pt-6">
+          {loading ? (
+            <div className="flex items-center justify-center py-12">
+              <Loader2 className="h-6 w-6 animate-spin text-primary" />
+            </div>
+          ) : (
           <div className="rounded-lg border overflow-hidden">
             <Table>
               <TableHeader>
@@ -121,6 +126,7 @@ export default function ManageTeachers() {
               </TableBody>
             </Table>
           </div>
+          )}
         </CardContent>
       </Card>
 
