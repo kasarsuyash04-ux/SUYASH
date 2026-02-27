@@ -32,13 +32,20 @@ api_router = APIRouter(prefix="/api")
 
 # --- Grading Logic ---
 def calculate_grade(marks):
-    if marks >= 90: return "A+", 10.0
-    elif marks >= 80: return "A", 9.0
-    elif marks >= 70: return "B", 8.0
-    elif marks >= 60: return "C", 7.0
-    elif marks >= 50: return "D", 6.0
-    elif marks >= 40: return "E", 5.0
-    else: return "F", 0.0
+    if marks >= 90:
+        return "A+", 10.0
+    elif marks >= 80:
+        return "A", 9.0
+    elif marks >= 70:
+        return "B", 8.0
+    elif marks >= 60:
+        return "C", 7.0
+    elif marks >= 50:
+        return "D", 6.0
+    elif marks >= 40:
+        return "E", 5.0
+    else:
+        return "F", 0.0
 
 # --- JWT Helpers ---
 def create_token(data: dict):
