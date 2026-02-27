@@ -72,6 +72,7 @@ export default function ManageSubjects() {
         <div>
           <p className="text-xs uppercase tracking-[0.2em] font-bold text-muted-foreground">Manage</p>
           <h1 className="font-chivo text-3xl font-bold tracking-tight mt-1">Subjects</h1>
+          <p className="text-sm text-muted-foreground mt-1">{subjects.length} subject{subjects.length !== 1 ? "s" : ""} total</p>
         </div>
         <Button onClick={openAdd} data-testid="add-subject-btn" className="active:scale-95 transition-transform">
           <Plus className="h-4 w-4 mr-2" /> Add Subject
