@@ -71,9 +71,9 @@ export default function StudentDashboard() {
       styles: { fontSize: 10 },
       headStyles: { fillColor: [99, 102, 241] },
     });
-    const finalY = doc.lastAutoTable?.finalY || 120;
+    const tableEndY = doc.previousAutoTable?.finalY || 120;
     doc.setFontSize(10);
-    doc.text(`Generated on ${new Date().toLocaleDateString()}`, 14, finalY + 14);
+    doc.text(`Generated on ${new Date().toLocaleDateString()}`, 14, tableEndY + 14);
     doc.save(`result-${result.student_name.replace(/\s+/g, "-").toLowerCase()}.pdf`);
     toast.success("Result card downloaded");
   };
