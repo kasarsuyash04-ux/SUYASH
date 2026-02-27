@@ -49,7 +49,10 @@ def calculate_grade(marks):
 
 # --- JWT Helpers ---
 def create_token(data: dict):
-    return jwt.encode(data, JWT_SECRET, algorithm=JWT_ALGORITHM)
+    to_encode = data.copy()
+    expire = datetime.now(timezone.utc) + timedelta(hours=24)
+    to_encode.update({"exp": expire})
+    return jwt.encode(to_encode, JWT_SECRET, algorithm=JWT_ALGORITHM)
 
 async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)):
     try:
