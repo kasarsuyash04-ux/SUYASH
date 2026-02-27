@@ -98,7 +98,12 @@ class MarkUpdate(BaseModel):
 async def login(req: LoginRequest):
     user = await db.users.find_one({"email": req.email}, {"_id": 0})
     if not user or not pwd_context.verify(req.password, user["password"]):
-        raise HTTPException(status_code=401, detail="Invalid credentials")
+        raise HTTPException(status_code=401, detail="Invalid email or password")
+    if req.role and user["role"] != req.role:
+        raise HTTPException(
+            status_code=403,
+            detail=f"This account is not registered as a {req.role}. Your account role is: {user['role']}"
+        )
     token = create_token({
         "id": user["id"], "role": user["role"],
         "name": user["name"], "email": user["email"]
